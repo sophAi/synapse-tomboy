@@ -43,6 +43,8 @@ po/Makefile.in.in
 po/POTFILES
 po/stamp-it
 po/.intltool-merge-cache
+po/.intltool-merge-cache.lock
+po/synapse.pot
 po/*.gmo
 
 # Generated Vala C/Header/Vapi files

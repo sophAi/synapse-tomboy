@@ -1,6 +1,6 @@
 # Synapse Indicator (Modernized Fork)
 
-A fast, semantic launcher for Linux desktop environments (MATE, GNOME, XFCE, etc.), modernized and maintained for **Ubuntu 24.04 (Noble)**, **Linux Mint 22.3**, and newer distributions.
+A fast, semantic launcher for Linux desktop environments (MATE, GNOME, XFCE, etc.), modernized and maintained for **Ubuntu 24.04 (Noble) / 26.04 (Resolute)**, **Linux Mint 22.3 / 27 (Adrien)**, and newer distributions.
 
 [![License: GPL v2 / LGPL v2.1](https://img.shields.io/badge/License-GPL%20v2%20%7C%20LGPL%20v2.1-blue.svg)](COPYING.md)
 
@@ -8,11 +8,11 @@ A fast, semantic launcher for Linux desktop environments (MATE, GNOME, XFCE, etc
 
 ## 🌟 What's New in this Fork
 
-This fork updates the classic [Synapse launcher](https://launchpad.net/synapse-project) with support for modern toolchains (GCC 13/14, Vala 0.56+) and includes critical fixes and enhancements for the **Tomboy Notes** plugin:
+This fork updates the classic [Synapse launcher](https://launchpad.net/synapse-project) with support for modern toolchains (GCC 13/14/15, Vala 0.56+) and includes critical fixes and enhancements for the **Tomboy Notes** plugin:
 
 ### 1. Modern Toolchain Compatibility
-* **Vala 0.56+ & GCC 14 Ready**: Resolved strict syntax deprecations, nullable Gee iterator return types (`Gee.Iterator<...>?`), Gee collection instantiations, and JSON object node ownership.
-* **Modern Package Dependencies**: Transitioned away from deprecated libraries (e.g., `consolekit`), added support for `libayatana-appindicator3-dev` alongside `libappindicator3-dev`.
+* **Vala 0.56+ & GCC 14/15 Ready**: Resolved strict syntax deprecations, nullable Gee iterator return types (`Gee.Iterator<...>?`), Gee collection instantiations, and JSON object node ownership.
+* **Modern Package Dependencies**: Transitioned away from deprecated libraries (e.g., `consolekit`). Prefers `libappindicator3-dev` for full system tray indicator support (`appindicator3-0.1` in `configure.ac`), while allowing `libayatana-appindicator3-dev` as a fallback in `debian/control`.
 
 ### 2. Tomboy Notes Plugin Fixes & Enhancements
 * **Resolved 3,600+ Notes File Descriptor Leak**:
@@ -40,12 +40,12 @@ This fork updates the classic [Synapse launcher](https://launchpad.net/synapse-p
 
 ### Method 1: Automated Debian Package Builder (`build_deb.sh`)
 
-An automated script is provided to check dependencies, compile, and produce installable `.deb` packages in one command:
+An automated script is provided to check dependencies, compile, and produce installable `.deb` packages in one command. It builds strictly against native system packages (including `dpkg-dev`, `fakeroot`, `valac`, and prefers `libappindicator3-dev` when available):
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/synapse-project.git
-cd synapse-project
+git clone https://github.com/sophAi/synapse-tomboy.git
+cd synapse-tomboy
 
 # 2. Automatically install missing build dependencies and build the .deb package:
 ./build_deb.sh --install-deps
